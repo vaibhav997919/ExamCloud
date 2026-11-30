@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ExamCloud - cloud-based online examination platform">
+  <title>ExamCloud | Online Examination</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{--purple:#7655d9;--purple-dark:#5e3dc2;--ink:#24213a;--muted:#77748a;--line:#eeeaf7;--soft:#f7f5fc}
+    *{box-sizing:border-box}body{font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff}
+    .navbar{border-bottom:1px solid var(--line);background:#ffffffeb;backdrop-filter:blur(10px)}
+    .brand-mark{width:36px;height:36px;border-radius:12px;background:var(--purple);color:#fff;display:grid;place-items:center;font-weight:800}
+    .brand{font-weight:800;letter-spacing:-.5px}.text-purple{color:var(--purple)!important}
+    .btn-purple{background:var(--purple);border-color:var(--purple);color:#fff;border-radius:11px;font-weight:700;padding:10px 18px}
+    .btn-purple:hover,.btn-purple:focus{background:var(--purple-dark);border-color:var(--purple-dark);color:#fff}
+    .btn-purple:disabled{background:#b8a7ec;border-color:#b8a7ec}
+    .btn-outline-purple{border:1px solid #d9d0f3;color:var(--purple);border-radius:11px;font-weight:700}
+    .btn-outline-purple:hover,.btn-outline-purple.active{background:var(--purple);border-color:var(--purple);color:#fff}
+    .hero{padding:76px 0 58px;background:radial-gradient(circle at 85% 20%,#f0eaff 0,transparent 30%),linear-gradient(180deg,#fff 0%,#fbfaff 100%)}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;background:#f0ebff;color:var(--purple);padding:7px 12px;border-radius:99px;font-size:12px;font-weight:800}
+    .hero h1{font-size:clamp(38px,5vw,60px);font-weight:800;letter-spacing:-2.5px;line-height:1.08;margin:18px 0}
+    .hero p{color:var(--muted);font-size:17px;max-width:530px;line-height:1.7}
+    .hero-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 60px #39208012}
+    .mini-stat{background:var(--soft);border-radius:15px;padding:15px}
+    .stat-num{font-size:25px;font-weight:800;letter-spacing:-1px}.muted{color:var(--muted)}
+    .section{padding:55px 0}.section-title{font-weight:800;letter-spacing:-1px}
+    .exam-card{border:1px solid var(--line);border-radius:18px;padding:21px;height:100%;transition:.2s;display:flex;flex-direction:column}
+    .exam-card:hover{transform:translateY(-3px);box-shadow:0 14px 35px #39208010}
+    .exam-icon{width:43px;height:43px;border-radius:14px;background:#f0ebff;color:var(--purple);display:grid;place-items:center;font-size:20px}
+    .pill{background:#f1edff;color:var(--purple);font-size:11px;font-weight:800;border-radius:99px;padding:6px 10px}
+    .pill-success{background:#e7f8ef;color:#157347}
+    .pill-warn{background:#fff3cd;color:#997404}
+    .pill-danger{background:#f8d7da;color:#b02a37}
+    .pill-muted{background:#f1f0f5;color:#6c6a7c}
+    .feature-card{padding:20px;border:1px solid var(--line);border-radius:16px;height:100%}
+    .footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
+    .form-control,.form-select{border-radius:10px;padding:11px 13px;border-color:#e6e1f0}
+    .form-control:focus,.form-select:focus{border-color:#aa95ec;box-shadow:0 0 0 .2rem #7655d91c}
+    .modal-content{border:0;border-radius:20px;overflow:hidden}.modal-header{border-bottom:1px solid var(--line)}
+    .question-option{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:9px 0;background:#fff;transition:.15s}
+    .question-option:hover{border-color:#c6b6f3;background:#faf8ff}
+    .question-option.selected{border-color:var(--purple);background:#f6f2ff;color:var(--purple);font-weight:700}
+    .q-nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+    .q-pill{position:relative;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--muted)}
+    .q-pill.answered{background:#f1edff;border-color:#d2c4fa;color:var(--purple)}
+    .q-pill.active{border-color:var(--purple);box-shadow:0 0 0 2px #7655d930;color:var(--ink)}
+    .q-pill.flagged::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:#f59f00}
+    .timer{font-weight:800;color:var(--purple);background:#f1edff;border-radius:10px;padding:8px 12px}
+    .timer.urgent{color:#b02a37;background:#f8d7da}
+    .question-item{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fcfbff}
+    .review-opt{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;margin-top:6px}
+    .review-opt.correct{border-color:#a3cfbb;background:#edf9f2;color:#146c43;font-weight:600}
+    .review-opt.wrong{border-color:#f1aeb5;background:#fdf2f3;color:#b02a37;font-weight:600}
+    #toast{position:fixed;right:20px;bottom:20px;z-index:2100;max-width:360px}
+    @media(max-width:767px){.hero{padding:52px 0 35px}.hero h1{letter-spacing:-1.5px}.hero-panel{margin-top:20px}}
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container py-2">
+    <a class="navbar-brand d-flex align-items-center gap-2 brand" href="#"><span class="brand-mark">E</span> ExamCloud</a>
+    <div class="ms-auto d-flex gap-2 align-items-center">
+      <button id="accountNavBtn" class="btn btn-sm btn-outline-purple d-none" data-bs-toggle="modal" data-bs-target="#accountModal"></button>
+      <button id="loginNav" class="btn btn-outline-purple px-3" data-bs-toggle="modal" data-bs-target="#authModal" data-auth-mode="login">Log in</button>
+      <button id="registerNav" class="btn btn-purple" data-bs-toggle="modal" data-bs-target="#authModal" data-auth-mode="register">Get started</button>
+      <button id="logoutNav" class="btn btn-outline-purple d-none">Log out</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="eyebrow"><span>✦</span> SIMPLE · SMART · SECURE</span>
+        <h1>Your next exam.<br><span class="text-purple">A smarter way.</span></h1>
+        <p>Take online assessments with a clean, focused experience. Access exams, track your results and learn from every attempt — all in one place.</p>
+        <div class="d-flex gap-2 flex-wrap mt-4">
+          <button class="btn btn-purple btn-lg" id="heroStart">Explore examinations <span class="ms-1">→</span></button>
+          <button class="btn btn-outline-purple btn-lg" id="heroLoginBtn" data-bs-toggle="modal" data-bs-target="#authModal" data-auth-mode="login">Student login</button>
+        </div>
+        <div class="small muted mt-4">☁ Cloud-hosted · ⚡ Instant evaluation · ◈ Secure accounts</div>
+      </div>
+      <div class="col-lg-5">
+        <div class="hero-panel">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div><div class="fw-bold">Your learning space</div><div class="small muted">Examination overview</div></div>
+            <span class="pill">LIVE PORTAL</span>
+          </div>
+          <div class="row g-3">
+            <div class="col-6"><div class="mini-stat"><div class="small muted">Available exams</div><div class="stat-num" id="statExams">—</div></div></div>
+            <div class="col-6"><div class="mini-stat"><div class="small muted">Your results</div><div class="stat-num" id="statResults">—</div></div></div>
+          </div>
+          <div class="mt-4 p-3 rounded-4" style="background:#f8f6fd">
+            <div class="d-flex align-items-center gap-3">
+              <div class="exam-icon">✎</div><div><div class="fw-bold small">Ready when you are</div><div class="muted small">Choose an exam and begin.</div></div>
+              <span class="ms-auto text-purple fs-4">↗</span>
+            </div>
+          </div>
+          <div class="small muted mt-3">Your progress is saved securely in the cloud.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section" id="examinations">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div><div class="eyebrow mb-2">ASSESSMENTS</div><h2 class="section-title mb-1">Available examinations</h2><div class="muted">Choose an assessment to test your knowledge.</div></div>
+        <div class="d-flex gap-2 align-items-center">
+          <input id="examSearch" class="form-control" style="max-width:230px" placeholder="Search exams...">
+          <button class="btn btn-outline-purple" id="refreshExams">↻ Refresh</button>
+        </div>
+      </div>
+      <div class="row g-3" id="examList"><div class="col-12"><div class="text-center muted py-5">Loading examinations...</div></div></div>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="container">
+      <div class="text-center mb-4"><div class="eyebrow mb-2">WHY EXAMCLOUD</div><h2 class="section-title">Everything you need to assess</h2><p class="muted">A lightweight examination experience powered by cloud technology.</p></div>
+      <div class="row g-3">
+        <div class="col-md-4"><div class="feature-card"><div class="exam-icon mb-3">⏱</div><h6 class="fw-bold">Timed assessments</h6><p class="muted small mb-0">Auto-saving progress, flagging and a clear countdown keep every exam on schedule.</p></div></div>
+        <div class="col-md-4"><div class="feature-card"><div class="exam-icon mb-3">✓</div><h6 class="fw-bold">Instant review</h6><p class="muted small mb-0">Server-side scoring with detailed question-by-question answer review.</p></div></div>
+        <div class="col-md-4"><div class="feature-card"><div class="exam-icon mb-3">☁</div><h6 class="fw-bold">Cloud-backed records</h6><p class="muted small mb-0">Accounts, examinations and results are stored in PostgreSQL.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0 d-none" id="dashboardSection">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div><div class="eyebrow mb-2">MY ACCOUNT</div><h2 class="section-title mb-0" id="dashboardHeading">Your recent results</h2></div>
+        <span class="pill" id="rolePill">STUDENT</span>
+      </div>
+
+      <div id="studentResultsBlock">
+        <div class="row g-3 mb-4" id="studentStatsRow">
+          <div class="col-md-4"><div class="mini-stat"><div class="small muted">Completed exams</div><div class="stat-num" id="stuStatCount">0</div></div></div>
+          <div class="col-md-4"><div class="mini-stat"><div class="small muted">Average score</div><div class="stat-num" id="stuStatAvg">0%</div></div></div>
+          <div class="col-md-4"><div class="mini-stat"><div class="small muted">Best score</div><div class="stat-num" id="stuStatBest">0%</div></div></div>
+        </div>
+        <div id="resultsList" class="row g-3"></div>
+      </div>
+
+      <div id="adminPanel" class="mt-2 d-none">
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-3"><div class="mini-stat"><div class="small muted">Registered students</div><div class="stat-num" id="adminStatStudents">0</div></div></div>
+          <div class="col-6 col-md-3"><div class="mini-stat"><div class="small muted">Total examinations</div><div class="stat-num" id="adminStatExams">0</div></div></div>
+          <div class="col-6 col-md-3"><div class="mini-stat"><div class="small muted">Completed attempts</div><div class="stat-num" id="adminStatAttempts">0</div></div></div>
+          <div class="col-6 col-md-3"><div class="mini-stat"><div class="small muted">Overall pass rate</div><div class="stat-num" id="adminStatPassRate">0%</div></div></div>
+        </div>
+
+        <div class="hero-panel mb-4">
+          <h5 class="fw-bold">Create examination</h5>
+          <p class="small muted">Create a new examination and then add multiple-choice questions below.</p>
+          <form id="createExamForm" class="row g-2 align-items-center">
+            <div class="col-md-4"><input class="form-control" name="title" placeholder="Examination title" maxlength="160" required></div>
+            <div class="col-md-4"><input class="form-control" name="description" placeholder="Short description" maxlength="500"></div>
+            <div class="col-md-2"><input class="form-control" name="duration" type="number" min="1" max="180" value="15" title="Duration in minutes" required></div>
+            <div class="col-md-2"><button class="btn btn-purple w-100">Create exam</button></div>
+          </form>
+          <div id="adminMessage" class="small mt-2"></div>
+
+          <hr class="my-4">
+
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <h6 class="fw-bold mb-0">Manage examinations &amp; questions</h6>
+              <div class="small muted">Select an examination to edit details, publish/unpublish, or manage MCQ questions.</div>
+            </div>
+            <div class="d-flex flex-wrap gap-2" id="examManageActions">
+              <button type="button" class="btn btn-sm btn-outline-purple d-none" id="editExamToggleBtn">Edit exam</button>
+              <button type="button" class="btn btn-sm btn-outline-purple d-none" id="togglePublishBtn">Unpublish</button>
+              <button type="button" class="btn btn-sm btn-outline-danger d-none" id="deleteExamBtn">Delete exam</button>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <select class="form-select" id="adminExamSelect"><option value="">Choose an examination</option></select>
+          </div>
+
+          <form id="editExamForm" class="row g-2 p-3 mb-3 rounded-3 d-none" style="background:var(--soft)">
+            <div class="col-md-4"><input class="form-control" name="title" id="editExamTitle" placeholder="Title" maxlength="160" required></div>
+            <div class="col-md-4"><input class="form-control" name="description" id="editExamDesc" placeholder="Description" maxlength="500"></div>
+            <div class="col-md-2"><input class="form-control" name="duration" id="editExamDuration" type="number" min="1" max="180" required></div>
+            <div class="col-md-2 d-flex gap-1">
+              <button class="btn btn-purple btn-sm flex-grow-1">Save</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm" id="cancelEditExamBtn">Cancel</button>
+            </div>
+          </form>
+
+          <div id="adminQuestionsList" class="vstack gap-2 mb-4"></div>
+
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="fw-bold mb-0" id="questionFormHeading">Add an MCQ question</h6>
+            <button type="button" class="btn btn-sm btn-outline-secondary d-none" id="cancelEditQuestionBtn">Cancel editing</button>
+          </div>
+          <form id="addQuestionForm" class="row g-2">
+            <div class="col-md-12"><input class="form-control" name="prompt" id="qPrompt" placeholder="Question text" maxlength="700" required></div>
+            <div class="col-md-6"><input class="form-control" name="a" id="qOptA" placeholder="Option A" maxlength="250" required></div>
+            <div class="col-md-6"><input class="form-control" name="b" id="qOptB" placeholder="Option B" maxlength="250" required></div>
+            <div class="col-md-6"><input class="form-control" name="c" id="qOptC" placeholder="Option C" maxlength="250" required></div>
+            <div class="col-md-6"><input class="form-control" name="d" id="qOptD" placeholder="Option D" maxlength="250" required></div>
+            <div class="col-md-8"><select class="form-select" name="correct" id="qCorrect" required><option value="">Correct option</option><option value="A">Option A</option><option value="B">Option B</option><option value="C">Option C</option><option value="D">Option D</option></select></div>
+            <div class="col-md-4"><button class="btn btn-purple w-100" id="saveQuestionBtn">Save question</button></div>
+          </form>
+          <div id="questionMessage" class="small mt-2"></div>
+        </div>
+
+        <div class="hero-panel mb-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div><h5 class="fw-bold mb-0">Recent student results</h5><div class="small muted">Inspect submissions, export CSV, or reset an attempt for retake.</div></div>
+            <div class="d-flex gap-2 align-items-center">
+              <input id="adminResultsFilter" class="form-control form-control-sm" style="max-width:210px" placeholder="Filter student or exam...">
+              <button type="button" class="btn btn-sm btn-outline-purple" id="exportCsvBtn">Export CSV</button>
+              <button type="button" class="btn btn-sm btn-outline-purple" id="refreshAdminBtn">↻ Refresh</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead><tr class="small muted"><th>Student</th><th>Examination</th><th>Score</th><th>Status</th><th>Submitted</th><th></th></tr></thead>
+              <tbody id="adminResultsBody"><tr><td colspan="6" class="text-center muted py-3">No submissions yet.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div><h5 class="fw-bold mb-0">Registered students</h5><div class="small muted">Overview of student accounts and performance.</div></div>
+          </div>
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead><tr class="small muted"><th>Name</th><th>Email</th><th>Joined</th><th>Completed</th><th>Average</th></tr></thead>
+              <tbody id="adminStudentsBody"><tr><td colspan="5" class="text-center muted py-3">No students registered yet.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="container d-flex flex-wrap justify-content-between gap-2"><span>© 2026 ExamCloud · ALA 1 Cloud Service Deployment</span><span>Powered by Flask · Render · Neon PostgreSQL</span></div></footer>
+<div id="toast" class="alert d-none shadow-sm"></div>
+
+<!-- Authentication modal -->
+<div class="modal fade" id="authModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header px-4 pt-4"><div><div class="fw-bold fs-5" id="authTitle">Welcome back</div><div class="small muted" id="authSubtitle">Log in to continue to ExamCloud.</div></div><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body p-4">
+    <div class="btn-group w-100 mb-3"><button type="button" class="btn btn-outline-purple active" id="loginTab">Log in</button><button type="button" class="btn btn-outline-purple" id="registerTab">Create account</button></div>
+    <form id="authForm">
+      <div class="mb-3 d-none" id="nameField"><label class="form-label small fw-bold">Full name</label><input class="form-control" name="name" id="nameInput" minlength="2" maxlength="100" placeholder="Your name"></div>
+      <div class="mb-3"><label class="form-label small fw-bold">Email address</label><input class="form-control" type="email" name="email" placeholder="you@example.com" required></div>
+      <div class="mb-3"><label class="form-label small fw-bold">Password</label><input class="form-control" type="password" name="password" minlength="8" placeholder="At least 8 characters" required></div>
+      <button class="btn btn-purple w-100" id="authSubmit">Log in</button>
+      <div class="small muted text-center mt-3">Admin accounts are provisioned through environment variables.</div>
+    </form>
+  </div>
+</div></div></div>
+
+<!-- Account settings modal -->
+<div class="modal fade" id="accountModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header px-4 pt-4"><div><div class="fw-bold fs-5">Account settings</div><div class="small muted" id="accountEmailLabel"></div></div><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body p-4">
+    <form id="profileForm" class="mb-4">
+      <label class="form-label small fw-bold">Display name</label>
+      <div class="input-group">
+        <input class="form-control" name="name" id="profileNameInput" minlength="2" maxlength="100" required>
+        <button class="btn btn-purple">Save name</button>
+      </div>
+    </form>
+    <hr>
+    <form id="passwordForm">
+      <div class="fw-bold small mb-2">Change password</div>
+      <div class="mb-2"><input class="form-control" type="password" name="current_password" placeholder="Current password" required></div>
+      <div class="mb-3"><input class="form-control" type="password" name="new_password" minlength="8" placeholder="New password (min 8 chars)" required></div>
+      <button class="btn btn-outline-purple w-100">Update password</button>
+    </form>
+  </div>
+</div></div></div>
+
+<!-- Exam start briefing modal -->
+<div class="modal fade" id="startConfirmModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header px-4 pt-4"><div><div class="fw-bold fs-5" id="briefTitle">Start examination</div><div class="small muted">Please review the instructions before starting.</div></div><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body p-4">
+    <p class="small muted mb-3" id="briefDesc"></p>
+    <div class="row g-2 mb-3 text-center">
+      <div class="col-4"><div class="mini-stat p-2"><div class="small muted">Duration</div><div class="fw-bold" id="briefDuration">—</div></div></div>
+      <div class="col-4"><div class="mini-stat p-2"><div class="small muted">Questions</div><div class="fw-bold" id="briefQuestions">—</div></div></div>
+      <div class="col-4"><div class="mini-stat p-2"><div class="small muted">Pass mark</div><div class="fw-bold">40%</div></div></div>
+    </div>
+    <ul class="small muted ps-3 mb-4">
+      <li>You get one attempt per examination.</li>
+      <li>Answers are auto-saved as you select them.</li>
+      <li>The exam auto-submits when the timer reaches 00:00.</li>
+    </ul>
+    <div class="d-flex gap-2 justify-content-end">
+      <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+      <button type="button" class="btn btn-purple" id="confirmBeginExamBtn">Begin examination →</button>
+    </div>
+  </div>
+</div></div></div>
+
+<!-- Exam modal -->
+<div class="modal fade" id="examModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header px-4">
+    <div>
+      <div class="fw-bold" id="examModalTitle">Examination</div>
+      <div class="small muted"><span id="questionProgress">Question 1</span> · <span id="saveIndicator">Auto-save ready</span></div>
+    </div>
+    <span class="timer" id="timer">00:00</span>
+  </div>
+  <div class="modal-body p-4">
+    <div class="progress mb-3" style="height:6px"><div id="examProgress" class="progress-bar" style="width:0%;background:#7655d9"></div></div>
+    <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+      <div class="q-nav mb-0" id="questionNav"></div>
+      <div class="d-flex gap-1 flex-shrink-0">
+        <button type="button" class="btn btn-sm btn-outline-warning" id="flagQuestionBtn" title="Flag question to revisit">⚑ Flag</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="clearAnswerBtn" title="Clear current selection">Clear</button>
+      </div>
+    </div>
+    <div id="questionArea"></div>
+    <div id="submitConfirmBar" class="alert alert-light border mt-4 d-none">
+      <div class="fw-bold small mb-1" id="submitConfirmText">Ready to submit?</div>
+      <div class="d-flex gap-2 mt-2">
+        <button type="button" class="btn btn-sm btn-purple" id="confirmSubmitBtn">Confirm submit</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="cancelSubmitBtn">Keep reviewing</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer justify-content-between px-4">
+    <button type="button" class="btn btn-outline-purple" id="prevQuestion">Previous</button>
+    <div class="d-flex gap-2">
+      <button type="button" class="btn btn-outline-purple" id="nextQuestion">Next</button>
+      <button type="button" class="btn btn-purple" id="submitExam">Submit exam</button>
+    </div>
+  </div>
+</div></div></div>
+
+<!-- Result modal -->
+<div class="modal fade" id="resultModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content text-center p-4">
+  <div class="exam-icon mx-auto mb-3">✦</div>
+  <h4 class="fw-bold">Examination submitted</h4>
+  <div class="display-4 fw-bold text-purple my-2" id="resultScore">0/0</div>
+  <p class="muted" id="resultText"></p>
+  <div class="d-flex gap-2 justify-content-center">
+    <button type="button" class="btn btn-outline-purple" id="resultReviewBtn">Review answers</button>
+    <button type="button" class="btn btn-purple" data-bs-dismiss="modal">Back to dashboard</button>
+  </div>
+</div></div></div>
+
+<!-- Review modal -->
+<div class="modal fade" id="reviewModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header px-4">
+    <div>
+      <div class="fw-bold" id="reviewTitle">Attempt review</div>
+      <div class="small muted" id="reviewMeta"></div>
+    </div>
+    <button class="btn-close" data-bs-dismiss="modal"></button>
+  </div>
+  <div class="modal-body p-4" id="reviewBody"></div>
+</div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+let me = null, authMode = "login", activeExam = null, activeAttempt = null, answers = {}, flagged = new Set(), qIndex = 0, timerHandle = null, deadline = null, submitting = false;
+let examsCache = [], adminExamsCache = [], adminResultsCache = [], pendingStartExam = null, lastSubmittedAttemptId = null, editingQuestionId = null, toastTimer = null;
+const authModal = new bootstrap.Modal($("#authModal"));
+const accountModal = new bootstrap.Modal($("#accountModal"));
+const startConfirmModal = new bootstrap.Modal($("#startConfirmModal"));
+const examModal = new bootstrap.Modal($("#examModal"));
+const resultModal = new bootstrap.Modal($("#resultModal"));
+const reviewModal = new bootstrap.Modal($("#reviewModal"));
+
+async function api(url, options={}) {
+  const res = await fetch(url, {credentials:"same-origin", headers:{"Content-Type":"application/json", ...(options.headers||{})}, ...options});
+  const data = await res.json().catch(()=>({}));
+  if (!res.ok) {
+    const err = new Error(data.error || "Something went wrong.");
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
+
+function toast(message, bad=false) {
+  clearTimeout(toastTimer);
+  const el = $("#toast");
+  el.textContent = message;
+  el.className = "alert shadow-sm " + (bad ? "alert-danger" : "alert-success");
+  toastTimer = setTimeout(() => el.classList.add("d-none"), 3500);
+}
+
+function escapeHtml(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function armConfirm(btn, defaultText, confirmText, onConfirm) {
+  if (btn.dataset.armed === "1") {
+    btn.dataset.armed = "0";
+    clearTimeout(Number(btn.dataset.armTimer || 0));
+    btn.textContent = defaultText;
+    onConfirm();
+  } else {
+    btn.dataset.armed = "1";
+    btn.textContent = confirmText;
+    btn.dataset.armTimer = String(setTimeout(() => {
+      btn.dataset.armed = "0";
+      btn.textContent = defaultText;
+    }, 3000));
+  }
+}
+
+function setAuthMode(mode) {
+  authMode = mode === "register" ? "register" : "login";
+  const reg = authMode === "register";
+  $("#nameField").classList.toggle("d-none", !reg);
+  $("#nameInput").required = reg;
+  $("#authTitle").textContent = reg ? "Create your account" : "Welcome back";
+  $("#authSubtitle").textContent = reg ? "Join ExamCloud to take examinations." : "Log in to continue to ExamCloud.";
+  $("#authSubmit").textContent = reg ? "Create account" : "Log in";
+  $("#loginTab").classList.toggle("active", !reg);
+  $("#registerTab").classList.toggle("active", reg);
+}
+
+$("#loginTab").onclick = () => setAuthMode("login");
+$("#registerTab").onclick = () => setAuthMode("register");
+document.querySelectorAll("[data-bs-target='#authModal']").forEach(btn => {
+  btn.addEventListener("click", () => setAuthMode(btn.dataset.authMode || "login"));
+});
+
+$("#authForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const payload = Object.fromEntries(new FormData(e.target).entries());
+  try {
+    const data = await api(authMode === "register" ? "/api/register" : "/api/login", {method:"POST", body:JSON.stringify(payload)});
+    me = data.user;
+    e.target.reset();
+    authModal.hide();
+    updateAuth(true);
+    await refreshAll();
+    toast(data.message);
+  } catch(err) {
+    toast(err.message, true);
+  }
+});
+
+$("#profileForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const payload = Object.fromEntries(new FormData(e.target).entries());
+  try {
+    const d = await api("/api/account/profile", {method:"PATCH", body:JSON.stringify(payload)});
+    me = d.user;
+    updateAuth(false);
+    toast(d.message);
+  } catch(err) {
+    toast(err.message, true);
+  }
+});
+
+$("#passwordForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const payload = Object.fromEntries(new FormData(e.target).entries());
+  try {
+    const d = await api("/api/account/password", {method:"POST", body:JSON.stringify(payload)});
+    e.target.reset();
+    accountModal.hide();
+    toast(d.message);
+  } catch(err) {
+    toast(err.message, true);
+  }
+});
+
+function updateAuth(scrollToDash=false) {
+  const isAdmin = !!me && me.role === "admin";
+  $("#loginNav").classList.toggle("d-none", !!me);
+  $("#registerNav").classList.toggle("d-none", !!me);
+  $("#heroLoginBtn").classList.toggle("d-none", !!me);
+  $("#logoutNav").classList.toggle("d-none", !me);
+  $("#accountNavBtn").classList.toggle("d-none", !me);
+  if (me) {
+    $("#accountNavBtn").textContent = `Hi, ${me.name} ⚙`;
+    $("#accountEmailLabel").textContent = `${me.email} · ${me.role.toUpperCase()}`;
+    $("#profileNameInput").value = me.name;
+  }
+  $("#dashboardSection").classList.toggle("d-none", !me);
+  $("#studentResultsBlock").classList.toggle("d-none", !me || isAdmin);
+  $("#adminPanel").classList.toggle("d-none", !isAdmin);
+  $("#dashboardHeading").textContent = isAdmin ? "Administrator console" : "Your recent results";
+  $("#rolePill").textContent = me?.role?.toUpperCase() || "STUDENT";
+  if (me && scrollToDash) $("#dashboardSection").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+$("#logoutNav").onclick = async () => {
+  clearInterval(timerHandle);
+  activeAttempt = null;
+  activeExam = null;
+  await api("/api/logout", {method:"POST"});
+  me = null;
+  updateAuth(false);
+  $("#resultsList").innerHTML = "";
+  $("#statResults").textContent = "—";
+  await loadExams();
+  toast("You have logged out.");
+};
+
+function examBadgeAndAction(e) {
+  if (e.attempt_status === "completed") return {pill:"COMPLETED", pillClass:"pill-success", label:"Review answers", action:"review", disabled:false};
+  if (e.attempt_status === "expired") return {pill:"EXPIRED", pillClass:"pill-muted", label:"Attempt expired", action:"none", disabled:true};
+  if (e.question_count === 0) return {pill:"DRAFT", pillClass:"pill-muted", label:"Questions pending", action:"none", disabled:true};
+  if (e.attempt_status === "in_progress") return {pill:"IN PROGRESS", pillClass:"pill-warn", label:"Resume examination →", action:"start", disabled:false};
+  return {pill:"AVAILABLE", pillClass:"", label:"Start examination →", action:"start", disabled:false};
+}
+
+function renderExamsList() {
+  const query = ($("#examSearch").value || "").trim().toLowerCase();
+  const filtered = examsCache.filter(e => !query || e.title.toLowerCase().includes(query) || (e.description || "").toLowerCase().includes(query));
+  $("#examList").innerHTML = filtered.length ? filtered.map(e => {
+    const ui = examBadgeAndAction(e);
+    const btnClass = ui.action === "review" ? "btn-outline-purple" : "btn-purple";
+    return `<div class="col-md-6 col-lg-4">
+      <div class="exam-card">
+        <div class="d-flex justify-content-between align-items-start">
+          <div class="exam-icon">✎</div>
+          <span class="pill ${ui.pillClass}">${ui.pill}</span>
+        </div>
+        <h5 class="fw-bold mt-3">${escapeHtml(e.title)}</h5>
+        <p class="small muted flex-grow-1">${escapeHtml(e.description || "Online assessment")}</p>
+        <div class="d-flex gap-3 small muted mb-3"><span>◷ ${e.duration} min</span><span>☷ ${e.question_count} questions</span></div>
+        <button class="btn ${btnClass} w-100 exam-action-btn" data-exam-id="${e.id}" data-action="${ui.action}" ${ui.disabled ? "disabled" : ""}>${ui.label}</button>
+      </div>
+    </div>`;
+  }).join("") : `<div class="col-12 text-center muted py-5">${examsCache.length ? "No examinations match your search." : "No examinations published yet."}</div>`;
+
+  document.querySelectorAll(".exam-action-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const exam = examsCache.find(item => item.id === Number(btn.dataset.examId));
+      if (!exam) return;
+      if (btn.dataset.action === "review") openReview(exam.attempt_id);
+      else if (btn.dataset.action === "start") promptBeginExam(exam);
+    });
+  });
+}
+
+$("#examSearch").addEventListener("input", renderExamsList);
+
+async function loadExams() {
+  try {
+    const data = await api("/api/exams");
+    examsCache = data.exams;
+    $("#statExams").textContent = examsCache.length;
+    renderExamsList();
+  } catch(e) {
+    $("#examList").innerHTML = `<div class="col-12 text-danger">${escapeHtml(e.message)}</div>`;
+  }
+}
+
+async function loadResults() {
+  if (!me || me.role !== "student") {
+    $("#statResults").textContent = "—";
+    return;
+  }
+  try {
+    const d = await api("/api/results");
+    const rows = d.results;
+    $("#statResults").textContent = rows.length;
+    $("#stuStatCount").textContent = rows.length;
+    const avg = rows.length ? Math.round(rows.reduce((s, r) => s + r.percentage, 0) / rows.length) : 0;
+    const best = rows.length ? Math.max(...rows.map(r => r.percentage)) : 0;
+    $("#stuStatAvg").textContent = `${avg}%`;
+    $("#stuStatBest").textContent = `${best}%`;
+
+    $("#resultsList").innerHTML = rows.length ? rows.map(r => `
+      <div class="col-md-6 col-lg-4">
+        <div class="exam-card">
+          <div class="small muted">${escapeHtml(r.submitted_at)}</div>
+          <h6 class="fw-bold mt-2">${escapeHtml(r.exam)}</h6>
+          <div class="d-flex justify-content-between align-items-center mt-2 mb-3">
+            <span class="text-purple fw-bold">${r.score}/${r.total} · ${r.percentage}%</span>
+            <span class="pill ${r.passed ? "pill-success" : "pill-warn"}">${r.passed ? "PASSED" : "REVIEW"}</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-purple mt-auto review-attempt-btn" data-attempt-id="${r.attempt_id}">View detailed review</button>
+        </div>
+      </div>`).join("") : `<div class="col-12 muted small">No completed examinations yet. Choose an available exam above.</div>`;
+
+    $("#resultsList").querySelectorAll(".review-attempt-btn").forEach(btn => {
+      btn.addEventListener("click", () => openReview(Number(btn.dataset.attemptId)));
+    });
+  } catch(e) {
+    toast(e.message, true);
+  }
+}
+
+async function openReview(attemptId) {
+  if (!attemptId) return;
+  try {
+    const d = await api(`/api/attempts/${attemptId}/review`);
+    $("#reviewTitle").textContent = d.exam;
+    $("#reviewMeta").textContent = `${d.student_name} · ${d.score}/${d.total} (${d.percentage}%) · ${d.passed ? "PASSED" : "REVIEW"} · ${d.submitted_at}`;
+    $("#reviewBody").innerHTML = d.items.map((item, idx) => {
+      const badge = item.is_correct
+        ? `<span class="pill pill-success">CORRECT</span>`
+        : (item.selected_option ? `<span class="pill pill-danger">INCORRECT</span>` : `<span class="pill pill-muted">UNANSWERED</span>`);
+      const opts = ["A", "B", "C", "D"].map(k => {
+        let cls = "review-opt";
+        let tag = "";
+        if (k === item.correct_option) {
+          cls += " correct";
+          tag = " ✓ Correct answer";
+        } else if (k === item.selected_option) {
+          cls += " wrong";
+          tag = " ✕ Your choice";
+        }
+        if (k === item.selected_option && k === item.correct_option) tag = " ✓ Your choice (Correct)";
+        return `<div class="${cls}"><strong>${k}.</strong> ${escapeHtml(item.options[k])}<span class="small ms-2">${tag}</span></div>`;
+      }).join("");
+      return `<div class="question-item mb-3">
+        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+          <div class="fw-bold small">Q${idx + 1}. ${escapeHtml(item.prompt)}</div>
+          ${badge}
+        </div>
+        ${opts}
+      </div>`;
+    }).join("");
+    reviewModal.show();
+  } catch(e) {
+    toast(e.message, true);
+  }
+}
+
+$("#resultReviewBtn").addEventListener("click", () => {
+  resultModal.hide();
+  if (lastSubmittedAttemptId) openReview(lastSubmittedAttemptId);
+});
+
+async function loadAdminData() {
+  if (!me || me.role !== "admin") return;
+  try {
+    const [summary, examsData, resultsData, studentsData] = await Promise.all([
+      api("/api/admin/summary"),
+      api("/api/admin/exams"),
+      api("/api/admin/results"),
+      api("/api/admin/students")
+    ]);
+    $("#adminStatStudents").textContent = summary.students;
+    $("#adminStatExams").textContent = summary.exams;
+    $("#adminStatAttempts").textContent = summary.attempts;
+    $("#adminStatPassRate").textContent = `${summary.pass_rate}%`;
+    $("#statResults").textContent = summary.attempts;
+
+    adminExamsCache = examsData.exams;
+    adminResultsCache = resultsData.results;
+
+    const select = $("#adminExamSelect");
+    const previous = select.value;
+    select.innerHTML = '<option value="">Choose an examination</option>' + adminExamsCache.map(e =>
+      `<option value="${e.id}">${escapeHtml(e.title)} (${e.question_count} Qs · ${e.is_published ? "Published" : "Draft"})</option>`
+    ).join("");
+    if (previous && adminExamsCache.some(e => String(e.id) === previous)) {
+      select.value = previous;
+    } else if (!select.value && adminExamsCache.length) {
+      select.value = String(adminExamsCache[0].id);
+    }
+    renderSelectedAdminExam();
+    renderAdminResultsTable();
+    renderAdminStudentsTable(studentsData.students);
+  } catch(e) {
+    toast(e.message, true);
+  }
+}
+
+function renderAdminStudentsTable(students) {
+  $("#adminStudentsBody").innerHTML = students.length ? students.map(s => `
+    <tr>
+      <td class="fw-bold small">${escapeHtml(s.name)}</td>
+      <td class="small muted">${escapeHtml(s.email)}</td>
+      <td class="small muted">${escapeHtml(s.joined)}</td>
+      <td class="small">${s.completed_exams}</td>
+      <td class="fw-bold text-purple small">${s.completed_exams ? `${s.avg_percentage}%` : "—"}</td>
+    </tr>`).join("") : `<tr><td colspan="5" class="text-center muted py-3">No students registered yet.</td></tr>`;
+}
+
+function renderAdminResultsTable() {
+  const q = ($("#adminResultsFilter").value || "").trim().toLowerCase();
+  const rows = adminResultsCache.filter(r =>
+    !q || r.student_name.toLowerCase().includes(q) || r.student_email.toLowerCase().includes(q) || r.exam.toLowerCase().includes(q)
+  );
+  $("#adminResultsBody").innerHTML = rows.length ? rows.map(r => `
+    <tr>
+      <td><div class="fw-bold small">${escapeHtml(r.student_name)}</div><div class="muted small">${escapeHtml(r.student_email)}</div></td>
+      <td class="small">${escapeHtml(r.exam)}</td>
+      <td class="fw-bold text-purple small">${r.score}/${r.total} (${r.percentage}%)</td>
+      <td><span class="pill ${r.passed ? "pill-success" : "pill-warn"}">${r.passed ? "PASSED" : "REVIEW"}</span></td>
+      <td class="small muted">${escapeHtml(r.submitted_at)}</td>
+      <td class="text-end text-nowrap">
+        <button type="button" class="btn btn-sm btn-outline-purple admin-review-btn" data-attempt-id="${r.attempt_id}">Review</button>
+        <button type="button" class="btn btn-sm btn-outline-danger admin-reset-btn ms-1" data-attempt-id="${r.attempt_id}">Reset</button>
+      </td>
+    </tr>`).join("") : `<tr><td colspan="6" class="text-center muted py-3">No matching submissions.</td></tr>`;
+
+  $("#adminResultsBody").querySelectorAll(".admin-review-btn").forEach(btn => {
+    btn.addEventListener("click", () => openReview(Number(btn.dataset.attemptId)));
+  });
+  $("#adminResultsBody").querySelectorAll(".admin-reset-btn").forEach(btn => {
+    btn.addEventListener("click", () => armConfirm(btn, "Reset", "Confirm?", async () => {
+      try {
+        const d = await api(`/api/admin/attempts/${btn.dataset.attemptId}`, {method:"DELETE"});
+        toast(d.message);
+        await refreshAll();
+      } catch(err) {
+        toast(err.message, true);
+      }
+    }));
+  });
+}
+
+$("#adminResultsFilter").addEventListener("input", renderAdminResultsTable);
+
+$("#exportCsvBtn").addEventListener("click", () => {
+  if (!adminResultsCache.length) { toast("No student results to export.", true); return; }
+  const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const header = ["Student Name", "Email", "Examination", "Score", "Total", "Percentage", "Status", "Submitted"];
+  const lines = [header.map(esc).join(",")].concat(
+    adminResultsCache.map(r => [r.student_name, r.student_email, r.exam, r.score, r.total, `${r.percentage}%`, r.passed ? "PASSED" : "REVIEW", r.submitted_at].map(esc).join(","))
+  );
+  const blob = new Blob([lines.join("\n")], {type:"text/csv;charset=utf-8;"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "examcloud_results.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+function resetQuestionFormMode() {
+  editingQuestionId = null;
+  $("#questionFormHeading").textContent = "Add an MCQ question";
+  $("#saveQuestionBtn").textContent = "Save question";
+  $("#cancelEditQuestionBtn").classList.add("d-none");
+  $("#addQuestionForm").reset();
+}
+
+$("#cancelEditQuestionBtn").addEventListener("click", resetQuestionFormMode);
+
+function renderSelectedAdminExam() {
+  const examId = Number($("#adminExamSelect").value);
+  const exam = adminExamsCache.find(e => e.id === examId);
+  const editBtn = $("#editExamToggleBtn");
+  const pubBtn = $("#togglePublishBtn");
+  const delBtn = $("#deleteExamBtn");
+  const listEl = $("#adminQuestionsList");
+
+  delBtn.dataset.armed = "0";
+  delBtn.textContent = "Delete exam";
+
+  if (!exam) {
+    editBtn.classList.add("d-none");
+    pubBtn.classList.add("d-none");
+    delBtn.classList.add("d-none");
+    $("#editExamForm").classList.add("d-none");
+    listEl.innerHTML = `<div class="small muted">Select an examination above to view or manage its questions.</div>`;
+    return;
+  }
+
+  editBtn.classList.remove("d-none");
+  pubBtn.classList.remove("d-none");
+  delBtn.classList.remove("d-none");
+  pubBtn.textContent = exam.is_published ? "Unpublish" : "Publish";
+  $("#editExamTitle").value = exam.title;
+  $("#editExamDesc").value = exam.description || "";
+  $("#editExamDuration").value = exam.duration;
+
+  if (!exam.questions.length) {
+    listEl.innerHTML = `<div class="small muted">No questions added to "${escapeHtml(exam.title)}" yet.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = exam.questions.map((q, idx) => `
+    <div class="question-item d-flex justify-content-between align-items-start gap-3">
+      <div>
+        <div class="fw-bold small mb-1">Q${idx + 1}. ${escapeHtml(q.prompt)}</div>
+        <div class="small muted">
+          A: ${escapeHtml(q.option_a)} · B: ${escapeHtml(q.option_b)} · C: ${escapeHtml(q.option_c)} · D: ${escapeHtml(q.option_d)}
+          <span class="ms-2 pill pill-success">Answer: ${escapeHtml(q.correct_option)}</span>
+        </div>
+      </div>
+      <div class="d-flex gap-1 flex-shrink-0">
+        <button type="button" class="btn btn-sm btn-outline-purple edit-question-btn" data-question-id="${q.id}">Edit</button>
+        <button type="button" class="btn btn-sm btn-outline-danger delete-question-btn" data-question-id="${q.id}">Delete</button>
+      </div>
+    </div>`).join("");
+
+  listEl.querySelectorAll(".edit-question-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const q = exam.questions.find(item => item.id === Number(btn.dataset.questionId));
+      if (!q) return;
+      editingQuestionId = q.id;
+      $("#qPrompt").value = q.prompt;
+      $("#qOptA").value = q.option_a;
+      $("#qOptB").value = q.option_b;
+      $("#qOptC").value = q.option_c;
+      $("#qOptD").value = q.option_d;
+      $("#qCorrect").value = q.correct_option;
+      $("#questionFormHeading").textContent = "Edit MCQ question";
+      $("#saveQuestionBtn").textContent = "Update question";
+      $("#cancelEditQuestionBtn").classList.remove("d-none");
+      $("#qPrompt").focus();
+    });
+  });
+
+  listEl.querySelectorAll(".delete-question-btn").forEach(btn => {
+    btn.addEventListener("click", () => armConfirm(btn, "Delete", "Confirm?", async () => {
+      try {
+        const d = await api(`/api/questions/${btn.dataset.questionId}`, {method:"DELETE"});
+        if (editingQuestionId === Number(btn.dataset.questionId)) resetQuestionFormMode();
+        toast(d.message);
+        await refreshAll();
+      } catch(err) {
+        toast(err.message, true);
+      }
+    }));
+  });
+}
+
+$("#adminExamSelect").addEventListener("change", () => {
+  resetQuestionFormMode();
+  $("#editExamForm").classList.add("d-none");
+  renderSelectedAdminExam();
+});
+
+$("#editExamToggleBtn").addEventListener("click", () => $("#editExamForm").classList.toggle("d-none"));
+$("#cancelEditExamBtn").addEventListener("click", () => $("#editExamForm").classList.add("d-none"));
+
+$("#editExamForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const examId = Number($("#adminExamSelect").value);
+  if (!examId) return;
+  const payload = Object.fromEntries(new FormData(e.target).entries());
+  try {
+    const d = await api(`/api/exams/${examId}`, {method:"PATCH", body:JSON.stringify(payload)});
+    $("#editExamForm").classList.add("d-none");
+    toast(d.message);
+    await refreshAll();
+  } catch(err) {
+    toast(err.message, true);
+  }
+});
+
+$("#togglePublishBtn").addEventListener("click", async () => {
+  const examId = Number($("#adminExamSelect").value);
+  const exam = adminExamsCache.find(e => e.id === examId);
+  if (!exam) return;
+  try {
+    const d = await api(`/api/exams/${exam.id}`, {method:"PATCH", body:JSON.stringify({is_published: !exam.is_published})});
+    toast(d.is_published ? "Examination published." : "Examination moved to draft.");
+    await refreshAll();
+  } catch(err) {
+    toast(err.message, true);
+  }
+});
+
+$("#deleteExamBtn").addEventListener("click", () => {
+  const btn = $("#deleteExamBtn");
+  const examId = Number($("#adminExamSelect").value);
+  const exam = adminExamsCache.find(e => e.id === examId);
+  if (!exam) return;
+  armConfirm(btn, "Delete exam", "Confirm delete?", async () => {
+    try {
+      const d = await api(`/api/exams/${exam.id}`, {method:"DELETE"});
+      $("#adminExamSelect").value = "";
+      resetQuestionFormMode();
+      toast(d.message);
+      await refreshAll();
+    } catch(err) {
+      toast(err.message, true);
+    }
+  });
+});
+
+async function refreshAll() {
+  await loadExams();
+  if (me?.role === "student") await loadResults();
+  if (me?.role === "admin") await loadAdminData();
+}
+
+$("#refreshExams").onclick = loadExams;
+$("#refreshAdminBtn").onclick = loadAdminData;
+$("#heroStart").onclick = () => $("#examinations").scrollIntoView({behavior:"smooth"});
+
+function promptBeginExam(exam) {
+  if (!me) {
+    setAuthMode("login");
+    authModal.show();
+    toast("Please log in to start an examination.", true);
+    return;
+  }
+  if (me.role !== "student") {
+    toast("Use a student account to attempt examinations.", true);
+    return;
+  }
+  pendingStartExam = exam;
+  const resuming = exam.attempt_status === "in_progress";
+  $("#briefTitle").textContent = exam.title;
+  $("#briefDesc").textContent = exam.description || "Online assessment";
+  $("#briefDuration").textContent = `${exam.duration} min`;
+  $("#briefQuestions").textContent = `${exam.question_count}`;
+  $("#confirmBeginExamBtn").textContent = resuming ? "Resume examination →" : "Begin examination →";
+  startConfirmModal.show();
+}
+
+$("#confirmBeginExamBtn").addEventListener("click", async () => {
+  if (!pendingStartExam) return;
+  const exam = pendingStartExam;
+  $("#confirmBeginExamBtn").disabled = true;
+  try {
+    const d = await api(`/api/exams/${exam.id}/start`, {method:"POST", body:"{}"});
+    startConfirmModal.hide();
+    activeExam = {id: exam.id, title: exam.title, questions: d.questions};
+    activeAttempt = d.attempt_id;
+    answers = {};
+    flagged = new Set();
+    if (d.saved_answers) {
+      for (const [qid, opt] of Object.entries(d.saved_answers)) answers[Number(qid)] = opt;
+    }
+    qIndex = 0;
+    submitting = false;
+    deadline = new Date(d.expires_at);
+    $("#examModalTitle").textContent = exam.title;
+    $("#submitConfirmBar").classList.add("d-none");
+    $("#saveIndicator").textContent = d.resumed ? "Previous answers restored" : "Auto-save ready";
+    renderQuestion();
+    examModal.show();
+    startTimer();
+    if (d.resumed) toast("Resumed your active attempt.");
+  } catch(e) {
+    startConfirmModal.hide();
+    toast(e.message, true);
+    await refreshAll();
+  } finally {
+    $("#confirmBeginExamBtn").disabled = false;
+  }
+});
+
+function renderQuestion() {
+  const q = activeExam.questions[qIndex], keys = ["A", "B", "C", "D"];
+  const isFlagged = flagged.has(q.id);
+  $("#questionProgress").textContent = `Question ${qIndex + 1} of ${activeExam.questions.length} · ${Object.keys(answers).length} answered`;
+  $("#examProgress").style.width = ((qIndex + 1) / activeExam.questions.length * 100) + "%";
+  $("#flagQuestionBtn").classList.toggle("active", isFlagged);
+  $("#flagQuestionBtn").textContent = isFlagged ? "⚑ Flagged" : "⚑ Flag";
+  $("#clearAnswerBtn").disabled = !answers[q.id];
+
+  $("#questionNav").innerHTML = activeExam.questions.map((item, idx) =>
+    `<button type="button" class="q-pill ${answers[item.id] ? "answered" : ""} ${flagged.has(item.id) ? "flagged" : ""} ${idx === qIndex ? "active" : ""}" onclick="jumpQuestion(${idx})">${idx + 1}</button>`
+  ).join("");
+  $("#questionArea").innerHTML = `<div class="small text-purple fw-bold mb-2">QUESTION ${qIndex + 1}${isFlagged ? " · FLAGGED FOR REVIEW" : ""}</div><h5 class="fw-bold mb-4">${escapeHtml(q.prompt)}</h5>` +
+    keys.map(k => `<button type="button" class="question-option ${answers[q.id] === k ? "selected" : ""}" onclick="selectAnswer('${k}')"><span class="fw-bold me-2">${k}.</span>${escapeHtml(q.options[k])}</button>`).join("");
+  $("#prevQuestion").disabled = qIndex === 0;
+  $("#nextQuestion").classList.toggle("d-none", qIndex === activeExam.questions.length - 1);
+}
+
+window.jumpQuestion = idx => { qIndex = idx; renderQuestion(); };
+window.selectAnswer = async k => {
+  if (!activeAttempt || !activeExam) return;
+  const qid = activeExam.questions[qIndex].id;
+  if (k) answers[qid] = k;
+  else delete answers[qid];
+  renderQuestion();
+  $("#saveIndicator").textContent = "Saving...";
+  try {
+    await api(`/api/attempts/${activeAttempt}/save`, {method:"POST", body:JSON.stringify({question_id: qid, option: k})});
+    $("#saveIndicator").textContent = k ? "Saved" : "Cleared";
+  } catch(e) {
+    $("#saveIndicator").textContent = "Local copy kept";
+  }
+};
+
+$("#flagQuestionBtn").addEventListener("click", () => {
+  if (!activeExam) return;
+  const qid = activeExam.questions[qIndex].id;
+  if (flagged.has(qid)) flagged.delete(qid);
+  else flagged.add(qid);
+  renderQuestion();
+});
+
+$("#clearAnswerBtn").addEventListener("click", () => window.selectAnswer(null));
+$("#prevQuestion").onclick = () => { if (qIndex > 0) { qIndex--; renderQuestion(); } };
+$("#nextQuestion").onclick = () => { if (qIndex < activeExam.questions.length - 1) { qIndex++; renderQuestion(); } };
+
+document.addEventListener("keydown", e => {
+  if (!activeAttempt || !$("#examModal").classList.contains("show")) return;
+  if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+  if (e.key === "ArrowLeft" && qIndex > 0) { qIndex--; renderQuestion(); }
+  else if (e.key === "ArrowRight" && qIndex < activeExam.questions.length - 1) { qIndex++; renderQuestion(); }
+  else if (["1", "2", "3", "4"].includes(e.key)) window.selectAnswer(["A", "B", "C", "D"][Number(e.key) - 1]);
+  else if (["a", "b", "c", "d", "A", "B", "C", "D"].includes(e.key)) window.selectAnswer(e.key.toUpperCase());
+});
+
+function updateTimerDisplay() {
+  if (!deadline || !activeAttempt) return;
+  const seconds = Math.max(0, Math.floor((deadline - new Date()) / 1000));
+  const timerEl = $("#timer");
+  timerEl.textContent = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+  timerEl.classList.toggle("urgent", seconds <= 60);
+  if (seconds <= 0) {
+    clearInterval(timerHandle);
+    submitExam(true);
+  }
+}
+
+function startTimer() {
+  clearInterval(timerHandle);
+  updateTimerDisplay();
+  timerHandle = setInterval(updateTimerDisplay, 1000);
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && activeAttempt) updateTimerDisplay();
+});
+
+function promptSubmitExam() {
+  if (!activeAttempt || submitting) return;
+  const answeredCount = Object.keys(answers).length;
+  const totalCount = activeExam.questions.length;
+  const unanswered = activeExam.questions.map((q, i) => answers[q.id] ? null : `Q${i + 1}`).filter(Boolean);
+  const flaggedList = activeExam.questions.map((q, i) => flagged.has(q.id) ? `Q${i + 1}` : null).filter(Boolean);
+  const notes = [];
+  if (unanswered.length) notes.push(`Unanswered: ${unanswered.join(", ")}`);
+  if (flaggedList.length) notes.push(`Flagged: ${flaggedList.join(", ")}`);
+  $("#submitConfirmText").textContent = notes.length
+    ? `Answered ${answeredCount} of ${totalCount} (${notes.join(" · ")}). Submit now?`
+    : `All ${totalCount} questions answered. Submit your examination now?`;
+  $("#submitConfirmBar").classList.remove("d-none");
+}
+
+$("#submitExam").onclick = promptSubmitExam;
+$("#cancelSubmitBtn").onclick = () => $("#submitConfirmBar").classList.add("d-none");
+$("#confirmSubmitBtn").onclick = () => submitExam(false);
+
+async function submitExam(auto=false) {
+  if (!activeAttempt || submitting) return;
+  submitting = true;
+  clearInterval(timerHandle);
+  $("#submitExam").disabled = true;
+  $("#confirmSubmitBtn").disabled = true;
+  try {
+    const d = await api(`/api/attempts/${activeAttempt}/submit`, {method:"POST", body:JSON.stringify({answers})});
+    lastSubmittedAttemptId = d.attempt_id;
+    examModal.hide();
+    $("#resultScore").textContent = `${d.score}/${d.total}`;
+    $("#resultText").textContent = `${d.percentage}% · ${d.passed ? "Congratulations, you passed!" : "Keep practising and try again on another exam."}${auto ? " (Time expired.)" : ""}`;
+    resultModal.show();
+    activeAttempt = null;
+    activeExam = null;
+    await refreshAll();
+  } catch(e) {
+    toast(e.message, true);
+    if (e.status === 408 || e.status === 409) {
+      examModal.hide();
+      activeAttempt = null;
+      activeExam = null;
+      await refreshAll();
+    }
+  } finally {
+    submitting = false;
+    $("#submitExam").disabled = false;
+    $("#confirmSubmitBtn").disabled = false;
+  }
+}
+
+$("#createExamForm").onsubmit = async e => {
+  e.preventDefault();
+  const payload = Object.fromEntries(new FormData(e.target).entries());
+  try {
+    const d = await api("/api/exams", {method:"POST", body:JSON.stringify(payload)});
+    $("#adminMessage").className = "small text-success mt-2";
+    $("#adminMessage").textContent = d.message + " Now add questions below.";
+    e.target.reset();
+    await refreshAll();
+    $("#adminExamSelect").value = String(d.exam_id);
+    renderSelectedAdminExam();
+  } catch(err) {
+    $("#adminMessage").className = "small text-danger mt-2";
+    $("#adminMessage").textContent = err.message;
+  }
+};
+
+$("#addQuestionForm").onsubmit = async e => {
+  e.preventDefault();
+  const examId = $("#adminExamSelect").value;
+  if (!examId) {
+    $("#questionMessage").className = "small text-danger mt-2";
+    $("#questionMessage").textContent = "Please select an examination first.";
+    return;
+  }
+  const payload = Object.fromEntries(new FormData(e.target).entries());
+  try {
+    const d = editingQuestionId
+      ? await api(`/api/questions/${editingQuestionId}`, {method:"PATCH", body:JSON.stringify(payload)})
+      : await api(`/api/exams/${examId}/questions`, {method:"POST", body:JSON.stringify(payload)});
+    $("#questionMessage").className = "small text-success mt-2";
+    $("#questionMessage").textContent = d.message;
+    resetQuestionFormMode();
+    await refreshAll();
+    $("#adminExamSelect").value = examId;
+    renderSelectedAdminExam();
+  } catch(err) {
+    $("#questionMessage").className = "small text-danger mt-2";
+    $("#questionMessage").textContent = err.message;
+  }
+};
+
+async function init() {
+  try {
+    const d = await api("/api/me");
+    me = d.user;
+    updateAuth(false);
+    await refreshAll();
+  } catch(e) {
+    console.error(e);
+    loadExams();
+  }
+}
+init();
+</script>
+</body>
+</html>
