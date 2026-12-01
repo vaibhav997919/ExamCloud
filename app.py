@@ -124,6 +124,118 @@ def admin_required(fn):
     return wrapped
 
 
+SEED_EXAMS = [
+    {
+        "title": "Cloud Computing Fundamentals",
+        "description": "Test your understanding of cloud concepts, services and deployment.",
+        "duration": 10,
+        "questions": [
+            ("Which cloud service model provides a platform for deploying applications?", "IaaS", "PaaS", "SaaS", "LAN", "B"),
+            ("Which service is used in this project to host the Flask web application?", "Render", "Neon", "Git", "Bootstrap", "A"),
+            ("Which database technology is used by ExamCloud?", "MongoDB", "Redis", "PostgreSQL", "SQLite only", "C"),
+            ("What does HTTPS help provide?", "Faster CPU", "Encrypted communication", "More RAM", "Database backups", "B"),
+            ("Which component handles server-side application logic in this project?", "CSS", "HTML", "Flask", "PNG", "C"),
+        ],
+    },
+    {
+        "title": "Cloud Service Models (IaaS, PaaS, SaaS)",
+        "description": "Evaluate your knowledge of Infrastructure, Platform and Software as a Service.",
+        "duration": 10,
+        "questions": [
+            ("Which cloud model gives users direct control over virtual machines, storage and virtual networks?", "SaaS", "IaaS", "FaaS", "DaaS", "B"),
+            ("Google Workspace and Microsoft 365 are classic examples of which service model?", "IaaS", "PaaS", "SaaS", "Bare Metal", "C"),
+            ("In PaaS, who is primarily responsible for patching and maintaining the underlying operating system?", "End user", "Cloud provider", "Browser vendor", "ISP", "B"),
+            ("Which service model minimizes infrastructure management so developers can focus on application code?", "PaaS", "IaaS", "Colocation", "On-premise", "A"),
+            ("Amazon EC2 and Google Compute Engine belong to which cloud service category?", "SaaS", "PaaS", "IaaS", "DBaaS", "C"),
+        ],
+    },
+    {
+        "title": "Cloud Deployment Models",
+        "description": "Assess public, private, hybrid and community cloud architectures.",
+        "duration": 10,
+        "questions": [
+            ("Which deployment model shares cloud infrastructure among the general public over the internet?", "Private Cloud", "Public Cloud", "Air-gapped Cloud", "Localhost", "B"),
+            ("A bank keeping sensitive customer records on-premise while bursting web traffic to AWS uses a:", "Public Cloud", "Community Cloud", "Hybrid Cloud", "Personal Cloud", "C"),
+            ("Which deployment model offers dedicated infrastructure exclusively for a single organization?", "Public Cloud", "Private Cloud", "Multi-tenant SaaS", "Edge Cache", "B"),
+            ("Which deployment model is shared by organizations with common compliance or regulatory goals?", "Community Cloud", "Private Cloud", "Public Cloud", "Desktop Virtualization", "A"),
+            ("Cloud bursting is a primary benefit of which cloud deployment model?", "Offline Cloud", "Hybrid Cloud", "Single-server LAN", "Static Hosting", "B"),
+        ],
+    },
+    {
+        "title": "Virtualization & Hypervisors",
+        "description": "Test concepts of Type-1/Type-2 hypervisors, VMs, CPU/RAM isolation and snapshots.",
+        "duration": 10,
+        "questions": [
+            ("Which type of hypervisor runs directly on physical server hardware without a host OS?", "Type 2 Hypervisor", "Type 1 Hypervisor", "Application Container", "Browser Sandbox", "B"),
+            ("VMware ESXi and KVM are examples of:", "Type 1 Hypervisors", "SaaS Email Clients", "Relational Databases", "Load Balancers", "A"),
+            ("What software component abstracts physical hardware so multiple VMs can share one host?", "Compiler", "Hypervisor", "DNS Resolver", "Firewall", "B"),
+            ("Which VirtualBox or VMware category represents a hosted hypervisor running on Windows or macOS?", "Type 1", "Type 2", "Microkernel", "Unikernel", "B"),
+            ("Saving the exact state, memory and disk of a running VM for quick rollback is called a:", "Partition", "Snapshot", "Subnet", "Handshake", "B"),
+        ],
+    },
+    {
+        "title": "Containerization, Docker & Kubernetes",
+        "description": "Covers Docker images, containers, cgroups, namespaces and orchestration.",
+        "duration": 10,
+        "questions": [
+            ("How do Docker containers isolate processes and networks while sharing the host OS kernel?", "Separate BIOS", "Linux namespaces and cgroups", "Dual booting", "Physical NICs", "B"),
+            ("Which file defines the instructions to build a Docker container image?", "Procfile", "Dockerfile", "requirements.txt", "package.json", "B"),
+            ("Which Docker command lists running containers along with live CPU and memory usage?", "docker stats", "docker build", "docker pull", "docker login", "A"),
+            ("Which open-source platform automates deployment, scaling and healing of containerized workloads?", "SQLite", "Kubernetes", "Git", "Bootstrap", "B"),
+            ("Compared to full Virtual Machines, containers generally have:", "Larger image size and slower boot", "Smaller footprint and faster startup", "Separate guest OS kernels", "No network isolation", "B"),
+        ],
+    },
+    {
+        "title": "Cloud Storage & Managed Databases",
+        "description": "Covers object, block, file storage and serverless PostgreSQL databases.",
+        "duration": 10,
+        "questions": [
+            ("Amazon S3 and Google Cloud Storage are primarily examples of:", "Block Storage", "Object Storage", "CPU Cache", "Swap Memory", "B"),
+            ("Which storage type attaches directly to a virtual machine like a raw hard drive for OS and DB volumes?", "Object Storage", "Block Storage", "CDN Edge", "DNS Zone", "B"),
+            ("Why is SSL/TLS (sslmode=require) used when connecting an app to Neon PostgreSQL?", "To compress HTML", "To encrypt database traffic in transit", "To bypass authentication", "To disable indexes", "B"),
+            ("What feature allows SQLAlchemy to verify a database connection before using it after idle time?", "pool_pre_ping", "debug=True", "COOKIE_SECURE", "random.shuffle", "A"),
+            ("Which SQL statement is commonly executed by a /health endpoint to verify DB connectivity?", "DROP TABLE", "SELECT 1", "TRUNCATE", "ALTER USER", "B"),
+        ],
+    },
+    {
+        "title": "Cloud Networking & Load Balancing",
+        "description": "Test understanding of VPCs, subnets, DNS, CDNs and traffic distribution.",
+        "duration": 10,
+        "questions": [
+            ("Which component distributes incoming user requests across multiple healthy backend instances?", "Load Balancer", "Hypervisor", "Text Editor", "Package Manager", "A"),
+            ("What does a Virtual Private Cloud (VPC) provide in cloud computing?", "Free domain names", "Logically isolated virtual network", "Automated unit tests", "Local SQLite files", "B"),
+            ("Which service caches static content at edge locations closer to end users to reduce latency?", "CDN", "ORM", "SSH", "SMTP", "A"),
+            ("Which protocol translates human-readable domain names like render.com into IP addresses?", "HTTP", "DNS", "FTP", "ARP", "B"),
+            ("Why are internal backend databases placed in private networks without public exposure?", "To improve CSS styling", "To reduce attack surface and enforce isolation", "To increase image resolution", "To disable TLS", "B"),
+        ],
+    },
+    {
+        "title": "Cloud Security, IAM & Encryption",
+        "description": "Covers shared responsibility, IAM, hashing, cookies and secret management.",
+        "duration": 10,
+        "questions": [
+            ("In the Cloud Shared Responsibility Model, who is responsible for securing customer application code and data?", "Hardware vendor", "Customer / Application owner", "Internet router", "ISP", "B"),
+            ("Why should passwords be stored using salted hashes instead of plain text?", "To shorten passwords", "To protect credentials if database records are exposed", "To avoid HTTPS", "To speed up CSS", "B"),
+            ("Which HTTP cookie flag prevents client-side JavaScript from reading the session cookie?", "HttpOnly", "Max-Age", "Domain", "Path", "A"),
+            ("What does the Principle of Least Privilege in IAM recommend?", "Grant admin rights to all users", "Grant only the minimum permissions required", "Share root passwords", "Disable authentication", "B"),
+            ("Where should production secrets like DATABASE_URL and SECRET_KEY be stored?", "Hardcoded in app.py", "Committed in GitHub", "Environment variables", "HTML comments", "C"),
+        ],
+    },
+    {
+        "title": "Serverless Computing & Cloud PaaS Deployment",
+        "description": "Covers FaaS, autoscaling, Gunicorn WSGI, Procfile and PaaS workflows.",
+        "duration": 10,
+        "questions": [
+            ("In serverless computing (FaaS), how is compute usage typically billed?", "Fixed yearly hardware lease", "Per execution and compute duration", "Per HTML tag", "By monitor size", "B"),
+            ("Which WSGI server is configured in ExamCloud's Procfile to run Flask in production on Render?", "Flask dev server", "Gunicorn", "Apache Tomcat", "Nginx only", "B"),
+            ("What does horizontal scaling (scaling out) mean in cloud architecture?", "Upgrading one server's CPU", "Adding more server instances to handle load", "Deleting database tables", "Lowering RAM limits", "B"),
+            ("Why do PaaS platforms like Render use a /health endpoint?", "To style buttons", "To monitor instance readiness and database health", "To store user passwords", "To compile Python to C", "B"),
+            ("What is the role of .python-version or runtime configuration during a PaaS build?", "Sets CSS font colors", "Pins the exact Python interpreter version", "Creates SQL tables", "Generates SSL certificates", "B"),
+        ],
+    },
+]
+
+
 def seed_data():
     admin_email = os.environ.get("ADMIN_EMAIL", "").strip().lower()
     admin_password = os.environ.get("ADMIN_PASSWORD", "")
@@ -134,29 +246,26 @@ def seed_data():
             password_hash=generate_password_hash(admin_password),
             role="admin"
         ))
-    if Exam.query.count() == 0:
+    existing_titles = {row[0] for row in db.session.query(Exam.title).all()}
+    for spec in SEED_EXAMS:
+        if spec["title"] in existing_titles:
+            continue
         exam = Exam(
-            title="Cloud Computing Fundamentals",
-            description="Test your understanding of cloud concepts, services and deployment.",
-            duration_minutes=10,
-            is_published=True
+            title=spec["title"],
+            description=spec["description"],
+            duration_minutes=spec["duration"],
+            is_published=True,
         )
         exam.questions = [
-            Question(prompt="Which cloud service model provides a platform for deploying applications?",
-                     option_a="IaaS", option_b="PaaS", option_c="SaaS", option_d="LAN",
-                     correct_option="B"),
-            Question(prompt="Which service is used in this project to host the Flask web application?",
-                     option_a="Render", option_b="Neon", option_c="Git", option_d="Bootstrap",
-                     correct_option="A"),
-            Question(prompt="Which database technology is used by ExamCloud?",
-                     option_a="MongoDB", option_b="Redis", option_c="PostgreSQL", option_d="SQLite only",
-                     correct_option="C"),
-            Question(prompt="What does HTTPS help provide?",
-                     option_a="Faster CPU", option_b="Encrypted communication", option_c="More RAM", option_d="Database backups",
-                     correct_option="B"),
-            Question(prompt="Which component handles server-side application logic in this project?",
-                     option_a="CSS", option_b="HTML", option_c="Flask", option_d="PNG",
-                     correct_option="C"),
+            Question(
+                prompt=prompt,
+                option_a=opt_a,
+                option_b=opt_b,
+                option_c=opt_c,
+                option_d=opt_d,
+                correct_option=correct,
+            )
+            for prompt, opt_a, opt_b, opt_c, opt_d, correct in spec["questions"]
         ]
         db.session.add(exam)
     try:
